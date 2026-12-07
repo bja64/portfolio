@@ -1,7 +1,7 @@
 ---
 layout: project
 title: Automobile Air-Conditioning and Refrigerant Analysis
-description: Comparing the use of R-1234yf to a baseline of R-134a in an air conditioner
+description: Comparing the use of R-1234yf to a baseline of R-134a in an air conditioner.
 technologies:
   - Thermodyamics
   - Property Tables
@@ -69,3 +69,24 @@ imagealt: [Illustration of a boxy, faceted spacecraft with glowing blue thruster
 * Q̇<sub>c</sub> = Q̇<sub>e</sub> + Ẇ<sub>c</sub> = 6.50 + 1.9775 = 8.48 kW
 6. Compressor inlet volumetric flow rate:
 * V̇₁ = ṁv₁ = 0.06724 × 0.048235 × 3600 s/h = 11.68 m³/h
+
+## Part D - Comparisons and Conversion Evaluation
+
+All percent changes are calculated by (x<sub>yf</sub> - x<sub>a</sub>)/x<sub>a</sub>, where x<sub>yf</sub> is some value for R-1234yf and x<sub>a</sub> is the corresponding value for R-134a. R-134a values are taken from the values provided in the instructions.
+
+### Value Comparision Table
+
+| Quantity | R-134a | R-1234yf | Change |
+|---|---|---|---|
+| Evaporator pressure (bar abs) | 3.626 | 3.731 | +0.105 bar (+2.9%) |
+| Condenser pressure (bar abs) | 13.189 | 13.023 | −0.166 bar (−1.3%) |
+| Pressure ratio | 3.64 | 3.49 | −0.15 (−4.1%) |
+| Refrigeration effect (kJ/kg) | 129.20 | 96.67 | −25.2% |
+| Quality at state 4, x₄ | 0.329 | 0.396 | +0.067 |
+| Mass flow rate (kg/s) | 0.05031 | 0.06724 | +33.7% |
+| Compressor discharge enthalpy (kJ/kg) | 286.22 | 395.93 | +109.71 kJ/kg |
+| Compressor power (kW) | 1.79 | 1.98 | +10.6% |
+| Cooling COP | 3.63 | 3.29 | −9.4% |
+| Condenser heat rejection (kW) | 8.29 | 8.48 | +2.3% |
+| Compressor inlet flow (m³/h) | 10.19 | 11.68 | +14.6% |
+

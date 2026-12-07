@@ -12,9 +12,44 @@ imagealt: [Illustration of a boxy, faceted spacecraft with glowing blue thruster
 
 ## Part A - Operating Pressures
 1. Evaporator pressure:
->P₁ = P₄ = P<sub>sat</sub>(5°C) = 3.731 bar
+* P₁ = P₄ = P<sub>sat</sub>(5°C) = 3.731 bar abs
 2. Condenser pressure:
->P₂ = P₃ = P<sub>sat</sub>(50°C) = 13.023 bar
+* P₂ = P₃ = P<sub>sat</sub>(50°C) = 13.023 bar abs
 3. Compressor pressure ratio:
->r<sub>p</sub> = 13.023/3.731 = 3.49<br>
->The given R-134a ratio is 3.64, so the R-1234yf ratio is lower by 0.15 (4.12%).
+* r<sub>p</sub> = 13.023/3.731 = 3.49
+* The given R-134a ratio is 3.64, so the R-1234yf ratio is lower by 0.15 (4.12%)
+
+## Part B - Thermodynamic States
+1. State 1 (saturated vapor, 5°C):
+* h₁ = h<sub>g</sub>(5°C) = 366.52 kJ/kg
+* s₁ = s<sub>g</sub>(5°C) = 1.5987 kJ/(kg·K)
+* v₁ = v<sub>g</sub>(5°C) = 0.048235 m³/kg
+2. State 3 (saturated liquid, 50°C):
+* h₃ = h<sub>f</sub>(50°C) = 269.85 kJ/kg
+3. State 4 (expansion valve outlet):
+* h₄ = h₃ = 269.85 kJ/kg (because the valve is isenthalpic)
+* At T₄ = 5°C, h<sub>f</sub> = 206.51 kJ/kg and h<sub>g</sub> = 366.52 kJ/kg. Then State 4 is a two-phase mixture with:
+  * x₄ = (269.85-206.51)/(366.52-206.51) = 0.396
+4. State 2s (isentropic compressor outlet):
+* s<sub>2s</sub> = s₁ = 1.5987 kJ/(kg·K)
+* s<sub>f</sub>(50°C) = 1.2312 kJ/(kg·K) and s<sub>g</sub>(50°C) = 1.6092 kJ/(kg·K)
+* Because s<sub>2s</sub> < s<sub>g</sub>, this state is inside the saturation dome. Therefore:
+  * x<sub>2s</sub> = (1.5987-1.2312)/(1.6092-1.2312) = 0.9722<br>
+  * Then h<sub>2s</sub> = h<sub>f</sub>(50°C) + x<sub>2s</sub>(h<sub>g</sub>(50°C)-h<sub>f</sub>(50°C)) = 269.85 + 0.9722(391.98-269.85) = 388.58 kJ/kg
+5. State 2 (actual compressor outlet)
+* Given η<sub>c</sub> = 0.75, h₁ = 366.52 kJ/kg, and h<sub>2s</sub> = 388.58:
+* h₂ = 366.52 + (388.58-366.52)/0.75 = 395.93 kJ/kg
+* Since h₂ > h<sub>g</sub>(50°C) = 391.98 kJ/kg, state 2 is superheated vapor.
+* For T₂, interpolate in the superheated table:
+  * At 13 bar, between 50°C (h = 392.0) and 55°C (h = 398.3): T = 50 + 5(395.93 − 392.0)/(398.3 − 392.0) = 53.12°C
+  * At 14 bar, between 55°C (h = 395.8) and 60°C (h = 402.2): T = 55 + 5(395.93 − 395.8)/(402.2 − 395.8) = 55.10°C
+  * At 13.023 bar: T₂ = 53.12 + 0.023(55.10 − 53.12) = 53.2°C
+
+### State Summary Table
+| <span style="white-space: nowrap;">State</span> | Description | P (bar abs) | T (°C) | h (kJ/kg) | s (kJ/(kg·K)) | v (m³/kg) |
+|---|---|---|---|---|---|---|
+| 1 | Saturated vapor | 3.731 | 5 | 366.52 | 1.5987 | 0.048235 |
+| 2s | Two-phase mixture, x = 0.9722 | 13.023 | 50 | 388.58 | 1.5987 | – |
+| 2 | Superheated vapor | 13.023 | 53.2 | 395.93 | – | – |
+| 3 | Saturated liquid | 13.023 | 50 | 269.85 | – | – |
+| 4 | Two-phase mixture, x = 0.396 | 3.731 | 5 | 269.85 | – | – |

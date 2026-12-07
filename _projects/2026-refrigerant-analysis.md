@@ -46,10 +46,26 @@ imagealt: [Illustration of a boxy, faceted spacecraft with glowing blue thruster
   * At 13.023 bar: T₂ = 53.12 + 0.023(55.10 − 53.12) = 53.2°C
 
 ### State Summary Table
+
 | <span style="white-space: nowrap;">State</span> | Description | P (bar abs) | T (°C) | h (kJ/kg) | s (kJ/(kg·K)) | v (m³/kg) |
 |---|---|---|---|---|---|---|
-| 1 | Saturated vapor | 3.731 | 5 | 366.52 | 1.5987 | 0.048235 |
+| 1 | Saturated vapor | 3.731 | 5 | 366.52 | 1.5987 | <span style="white-space: nowrap;">0.048235</span> |
 | 2s | Two-phase mixture, x = 0.9722 | 13.023 | 50 | 388.58 | 1.5987 | – |
 | 2 | Superheated vapor | 13.023 | 53.2 | 395.93 | – | – |
 | 3 | Saturated liquid | 13.023 | 50 | 269.85 | – | – |
 | 4 | Two-phase mixture, x = 0.396 | 3.731 | 5 | 269.85 | – | – |
+
+## Part C - R-1234yf System Performance Calculations
+
+1. Refrigeration effect:
+* q<sub>e</sub> = h₁ − h₄ = 366.52 − 269.85 = 96.67 kJ/kg
+2. Required refrigerant mass flow rate:
+* ṁ = Q̇<sub>e</sub> / q<sub>e</sub> = 6.50 / 96.67 = 0.06724 kg/s
+3. Compressor power:
+* Ẇ<sub>c</sub> = ṁ(h₂ − h₁) = 0.06724 × (395.93 − 366.52) = 1.9775 kW
+4. Cooling COP:
+* COP<sub>R</sub> = Q̇<sub>e</sub> / Ẇ<sub>c</sub> = 6.50 / 1.9775 = 3.29
+5. Condenser heat-rejection rate:
+* Q̇<sub>c</sub> = Q̇<sub>e</sub> + Ẇ<sub>c</sub> = 6.50 + 1.9775 = 8.48 kW
+6. Compressor inlet volumetric flow rate:
+* V̇₁ = ṁv₁ = 0.06724 × 0.048235 × 3600 s/h = 11.68 m³/h

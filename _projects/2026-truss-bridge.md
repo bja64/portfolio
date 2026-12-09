@@ -6,7 +6,7 @@ technologies:
   - Statics
   - Truss Analysis
 featured: false   # change to true to always show this project on your home page
-image: /assets/images/chosen-fbd.png
+image: /assets/images/final-fbd.png
 imagealt: [Final bridge selection]
 ---
 
